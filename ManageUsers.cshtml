@@ -1,0 +1,224 @@
+﻿@model Application.Models.Account.RegisterVM
+@{
+    ViewData["Title"] = "Profile";
+}
+<section class="hero-section">
+    <div class="container">
+        <div class="py-6 position-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-12 px-0">
+                    <div class="tabSectio">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item pe-sm-3 pe-3 " role="presentation">
+                                <button class="nav-link active p-3 px-sm-5" id="addUsers-tab" data-bs-toggle="tab" data-bs-target="#addUsers-tab-pane" type="button" role="tab" aria-controls="addUsers-tab-pane" aria-selected="true">
+                                    <img src="~/SiteFiles/Images/profile-icon.svg" class="img-fluid pe-sm-3" alt="">Add User
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link p-3 px-sm-5" id="userlist-tab" data-bs-toggle="tab" data-bs-target="#userList-tab-pane" type="button" role="tab" aria-controls="userList-tab-pane" aria-selected="false">
+                                    <img src="~/SiteFiles/Images/lock-2.svg" class="img-fluid pe-sm-3"> User List
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content bg-white  px-lg-5 px-4 py-6">
+                            <div class="tab-pane fade show active" id="addUsers-tab-pane" role="tabpanel" aria-labelledby="addUsers-tab" tabindex="0">
+                                <form class="ac-form" asp-controller="Portal" asp-action="ManageUsers" enctype="multipart/form-data">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-lg-4 col-md-12 mb-lg-0 mb-5">
+                                            <div class="profile-container">
+                                                <img src="@(string.IsNullOrEmpty(Model.ImgPath) ? Url.Content("~/SiteFiles/Images/noimage.jpg") : Url.Content("~/SiteFiles/UserImages/" + Model.ImgPath))"
+                                                     alt="Profile Image"
+                                                     id="profileImage"
+                                                     class="img-fluid w-100" />
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-8 col-lg-8 col-md-12 ps-xl-5 px-3">
+                                            <div class="row">
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="FirstName"></label>
+                                                        <input asp-for="FirstName" class="form-control bg-input f_name" />
+                                                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                                                        <input asp-for="Id" hidden />
+                                                        <input asp-for="CallerBtnName" hidden />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="LastName"></label>
+                                                        <input asp-for="LastName" class="form-control bg-input l_name" />
+                                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="Email"></label>
+                                                        <input asp-for="Email" class="form-control bg-input emailid" />
+                                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="PhoneNumber"></label>
+                                                        <input asp-for="PhoneNumber" class="form-control bg-input phone" />
+                                                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="CompanyName"></label>
+                                                        <input asp-for="CompanyName" class="form-control bg-input company" />
+                                                        <span asp-validation-for="CompanyName" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+
+                                                @if (Model.Id <= 0)
+                                                {
+                                                    <div class="col-md-6 px-xl-4">
+                                                        <div class="form-group mb-4">
+                                                            <label asp-for="Password"></label>
+                                                            <input asp-for="Password" placeholder="Password" class="form-control bg-input otp" />
+                                                            <span asp-validation-for="Password" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 px-xl-4">
+                                                        <div class="form-group mb-4">
+                                                            <label asp-for="ConfirmPassword"></label>
+                                                            <input asp-for="ConfirmPassword" class="form-control bg-input otp" />
+                                                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-3 mb-lg-5">
+                                                        <label>Profile Picture</label>
+                                                        <input asp-for="Photo" class="form-control form-control-sm custom-file-input" />
+                                                    </div>
+                                                </div>
+                                                @if (Model.addUser == true)
+                                                {
+                                                    <div class="form-group mt-xl-3 mt-0 px-xl-4">
+                                                        <button type="submit" class="btn btn-primary px-5" name="submit">Register</button>             
+                                                        <a asp-action="ManageUsers" asp-controller="Portal" class="btn btn-default" style="background-color: gainsboro;">Cancel</a>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="form-group mt-xl-3 mt-0 px-xl-4 tox-notification--error">
+                                                        You cannot add more users your reached maximum user account in this plan.
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="tab-pane fade " id="userList-tab-pane" role="tabpanel" aria-labelledby="userlist-tab" tabindex="0">
+                                <h4 class="fw-bold pt-5">Users List</h4>
+                                <div class="table-responsive-lg">
+                                    <table class="table mt-lg-3 mt-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Image</th>
+                                                <th>User</th>
+                                                <th>Email</th>
+                                                <th>Company</th>
+                                                <th>Phone</th>
+                                                <th>Status</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @foreach (var item in Model?.usersPagedList)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <a title="View Large Image" target="_blank" href="/SiteFiles/UserImages/@(string.IsNullOrEmpty(item.ImgPath)?"noimage.jpg":item.ImgPath)"><img class="contacts-list-img" style="height:40px;width:40px;" src="/SiteFiles/UserImages/@(string.IsNullOrEmpty(item.ImgPath)?"noimage.jpg":item.ImgPath)" alt=""></a>
+                                                    </td>
+                                                    <td>
+                                                        <i class="fas fa-user-graduate"></i>: @item.FirstName @item.MiddleName @item.LastName
+                                                        <br />
+                                                        <i class="far fa-envelope"></i>: @Html.DisplayFor(modelItem => item.Email)
+                                                    </td>
+                                                    <td>@item.Email</td>
+                                                    <td>@item.CompanyName</td>
+                                                    <td>@item.PhoneNumber</td>
+                                                    <td> <i id="faActiveInActive" class="fa @(@item.IsActive==true?"fa-check-circle":"fa-times-circle text-red")"></i></td>
+                                                    <td>
+                                                        <a class="dropdown-item" title="Edit" href="@Url.Action("ManageUsers","Portal",new { eid=@item.EncryptedId})"><i class="fas fa-edit"></i> </a>
+
+
+                                                        <a class="dropdown-item" title="Delete" href="javascript:void(0);" data-toggle="modal" data-target="#modal-default-@item.Id"><i class="fas fa-trash"></i> </a>
+
+                                                        @using (Html.BeginForm("DeleteUser", "Portal", new { @Id = @item.Id }))
+                                                        {
+                                                            <div class="modal fade" id="modal-default-@item.Id">
+                                                                <div class="modal-dialog">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">Delete</h4>
+                                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                            <p>Do you really want to delete this user?</p>
+                                                                        </div>
+                                                                        <div class="modal-footer justify-content-center">
+                                                                            <button type="submit" class="btn btn-sm btn-danger">Yes</button>
+                                                                            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">No</button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Pagination -->
+                                <div class="pagination-container">
+                                    @if (Model.userslist.Count > 0)
+                                        @Html.PagedListPager(Model.usersPagedList, page => Url.Action("ManageUsers", new { page = page, sortby = ViewBag.SortDefaultValue }),
+                                                 new PagedListRenderOptions
+                                    {
+                                        UlElementClasses = new string[] { "pagination justify-content-lg-end justify-content-center mt-md-5 mt-3" },
+                                        LiElementClasses = new string[] { "page-item bg-transparent" },
+                                        PageClasses = new string[] { "page-link" },
+                                        MaximumPageNumbersToDisplay = 5
+                                    })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<script>
+    $(function () {
+        Notification('success', '', '@ViewBag.Msg');
+        Notification('error', '', '@ViewBag.ErrMsg');
+    });
+  @*   function Clear() {
+        $("#FirstName").val('');
+        $("#LastName").val('');
+        $("#Email").val('');
+        $("#PhoneNumber").val('');
+        $("#CompanyName").val('');
+        $("#Password").val('');
+        $("#ConfirmPassword").val('');
+        $("#Photo").val('');
+    } *@
+</script>

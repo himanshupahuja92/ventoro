@@ -1,0 +1,201 @@
+﻿@* @{
+    ViewData["Title"] = "Ventoro Data";
+}
+
+<h2>Ventoro Protected Data</h2>
+
+<pre>
+    @ViewBag.Data
+</pre> *@
+
+@model WebApp.Models.CRMApplication.CRMApplicationVM
+@{
+    ViewData["Title"] = "My Case";
+    var Idval = (ViewContext.RouteData.Values["id"] != null ? ViewContext.RouteData.Values["id"].ToString() : "");
+    int SNo = 1;
+}
+
+
+<section class="hero-section">
+    <div class="container">
+        <div class="py-6 pb-0 position-relative">
+            <div class="container">
+                <h2 class="h1 text-center mb-0"><span>Case</span> History</h2>
+            </div>
+        </div>
+        <div class="py-6 position-relative">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col p-lg-5 py-4 bg-white">
+                        <div class="mb-4 mb-lg-5 pb-lg-5">
+                            <form method="get" asp-controller="MyCase" asp-action="MyCase" class="row align-items-center justify-content-center">
+                                <div class="row p-0">
+                                    <div class="col-xl-4 col-lg-4 mb-3 mb-lg-0">
+                                        <div class="form-group">
+                                            <select id="ddChannelPartnerId" name="ClId" asp-items="ViewBag.ChannelPartnerList" class="form-control form-control-sm">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-2 col-lg-4 mb-3 mb-lg-0">
+                                        <div class="form-group">
+                                            <input class="form-control" type="text" id="MyCase" name="MyCase" value="@ViewBag.SearchMyCase" placeholder="Case Title" />
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-2 col-lg-3 mb-3 mb-lg-0">
+                                        <div class="form-group ">
+                                            <input class="form-control" type="date" id="StartDate" name="StartDate" value="@ViewBag.SrFromDate" placeholder="Start Date" />
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-2 col-lg-3 mb-3 mb-lg-0">
+                                        <div class="form-group ">
+                                            <input class="form-control" type="date" id="EndDate" name="EndDate" value="@ViewBag.SrToDate" placeholder="End Date" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-2 col-lg-2 mb-3 mb-lg-0">
+                                        <div class="form-group">
+                                            <button class="btn btn-primary btn-sm" type="submit" value="Search">Search</button>
+                                            @* <button class="btn btn-primary btn-sm" type="submit" id="Search" value="Search">Search</button> *@
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                       @*  <h4 class="fw-bold">My Case List</h4> *@
+                        <div class="table-responsive">
+                            @if (Model.CRMApplicationList.Count > 0)
+                            {
+                                <table class="table mt-lg-3 mt-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Case No.</th>
+                                            <th>Channel Name</th>
+                                            <th>Case / Doc Title</th>
+                                            <th>Date</th>
+                                            <th>Number of Files</th>
+                                            <th>Action</th>
+                                            <th>Send To Ventoro</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model?.CRMApplicationList)
+                                        {
+                                            <tr>
+                                                <td>@(@SNo++)</td>
+                                                <td>@item.ChannelPartnerName</td>
+                                                <td>@item.CaseType - @string.Join(", ", item.DocumentTypes)</td>
+                                                <td>@item.IncidentDate.ToString("MMM dd, yyyy")</td>
+                                                <td>
+                                                    @{
+                                                        int count = item.DocumentCount??0;
+                                                        string formattedCount = count.ToString("D2"); 
+                                                        string text = count == 1 ? "File" : "Files";
+                                                    }
+                                                    @formattedCount @text
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);"
+                                                       class="btn btn-outline-secondary rounded-pill px-2 py-1 small"
+                                                       onclick="openSummary('@item.VentoroApplicationId','@item.ApplicationCode')">
+                                                        View Summary →
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    @if (item.VentoroUploaded == 0)
+                                                    {
+                                                        <a class="dropdown-item" title="Send To Ventoro" href="javascript:void(0);" data-toggle="modal" data-target="#modal-default-@item.Id"><i class="fas fa-paper-plane"></i> </a>
+
+                                                        @using (Html.BeginForm("SendToVentoro", "MyCase", new { @Id = @item.Id }))
+                                                        {
+                                                            <div class="modal fade" id="modal-default-@item.Id">
+                                                                <div class="modal-dialog">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">Send to Ventoro</h4>
+                                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                            <p>Do you really want ?</p>
+                                                                        </div>
+                                                                        <div class="modal-footer justify-content-center">
+                                                                            <button type="submit" class="btn btn-sm btn-danger">Yes</button>
+                                                                            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">No</button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-success rounded-pill px-2 py-1" title="Alredy Send">Sent</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                @:@{
+                                await Html.RenderPartialAsync("_NoRecordFoundPartial");
+                            }
+                                                    }
+                        </div>
+                        <div class="pagination-container">
+                            @if (Model.CRMApplicationList.Count > 0)
+                                @Html.PagedListPager(Model.CRMApplicationList, page => Url.Action("MyCase", new { page = page, sortby = ViewBag.SortDefaultValue }),
+                                new PagedListRenderOptions
+                                {
+                                    UlElementClasses = new string[] { "pagination justify-content-lg-end justify-content-center mt-md-5 mt-3" },
+                                    LiElementClasses = new string[] { "page-item bg-transparent" },
+                                    PageClasses = new string[] { "page-link" },
+                                    MaximumPageNumbersToDisplay = 5
+                                })
+                        
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal fade" id="summaryModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content" style="height:90vh;">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Application Summary</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body p-0" style="overflow:hidden;">
+                <iframe id="summaryFrame"
+                        style="width:100%; height:100%; border:0;">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="/js/mycasejs/mycasehistory.js" asp-append-version="true"></script>
+@* <script>
+    function openSummary(applicationId, applicationCode) {
+
+         var url = '/MyCase/GetVentoroSummary?applicationId='
+              + applicationId + '&applicationCode=' + applicationCode;
+
+        document.getElementById('summaryFrame').src = url;
+
+        var modal = new bootstrap.Modal(document.getElementById('summaryModal'));
+        modal.show();
+    }
+</script> *@

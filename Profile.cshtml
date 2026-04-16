@@ -1,0 +1,182 @@
+﻿@model Application.Models.UserProfile.UserProfileVM
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="py-6 position-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-12 px-0">
+                    <div class="tabSectio">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item pe-sm-3 pe-3 " role="presentation">
+                                <button class="nav-link active p-3 px-sm-5" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="true">
+                                    <img src="~/SiteFiles/Images/profile-icon.svg" class="img-fluid pe-sm-3" alt=""> Profile Edit
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link p-3 px-sm-5" id="change-tab" data-bs-toggle="tab" data-bs-target="#change-tab-pane" type="button" role="tab" aria-controls="change-tab-pane" aria-selected="false">
+                                    <img src="~/SiteFiles/Images/lock-2.svg" class="img-fluid pe-sm-3"> Change Password
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content bg-white  px-lg-5 px-4 py-6">
+                            <div class="tab-pane fade show active" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                                <form class="ac-form" asp-controller="Portal" asp-action="Profile" enctype="multipart/form-data">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-lg-4 col-md-12 mb-lg-0 mb-5">
+                                            <div class="profile-container">
+                                                <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? Url.Content("~/SiteFiles/Images/noimage.jpg") : Url.Content("~/SiteFiles/UserImages/" + Model.ImagePath))"
+                                                     alt="Profile Image"
+                                                     id="profileImage"
+                                                     class="img-fluid w-100" /> 
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-8 col-lg-8 col-md-12 ps-xl-5 px-3">
+                                            <div class="row">
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="FirstName"></label>
+                                                        <input asp-for="FirstName" class="form-control bg-input f_name" />
+                                                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                                                        <input asp-for="Id" hidden />
+                                                        <input asp-for="CallerBtnName" hidden />                                                        
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="LastName"></label>
+                                                        <input asp-for="LastName" class="form-control bg-input l_name" />
+                                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="Email"></label>
+                                                        <input asp-for="Email" class="form-control bg-input emailid" readonly="readonly" />
+                                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="PhoneNumber"></label>
+                                                        <input asp-for="PhoneNumber" class="form-control bg-input phone" />
+                                                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="CompanyName"></label>
+                                                        <input asp-for="CompanyName" class="form-control bg-input company" />
+                                                        <span asp-validation-for="CompanyName" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-3 mb-lg-5">
+                                                        <label asp-for="Designation"></label>
+                                                        <input asp-for="Designation" class="form-control bg-input desig" />
+                                                        <span asp-validation-for="Designation" class="text-danger"></span>                                                     
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-3 mb-lg-5">
+                                                        <label>Profile Picture</label>
+                                                        <input asp-for="Photo" class="form-control form-control-sm custom-file-input" />
+                                                    </div>
+                                                </div>                                               
+                                                <div class="form-group mt-xl-3 mt-0 px-xl-4">
+                                                    <button type="submit" class="btn btn-primary px-5" name="submit">Save Deails</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </form>
+                            </div>
+
+                            <div class="tab-pane fade " id="change-tab-pane" role="tabpanel" aria-labelledby="change-tab" tabindex="0">
+                                <form method="post" id="change-password-form" novalidate="">
+                                    <div class="row">
+                                        <div class="col-xl-4 col-lg-4 col-md-12 mb-lg-0 mb-5">
+                                            <div class="profile-container">
+                                                <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? Url.Content("~/SiteFiles/Images/noimage.jpg") : Url.Content("~/SiteFiles/UserImages/" + Model.ImagePath))"
+                                                     alt="Profile Image"
+                                                     id="profileImage"
+                                                     class="img-fluid w-100" />
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-8 col-lg-8 col-md-12 ps-xl-5 px-3">
+                                            <div class="row">
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label>Old Password</label>
+                                                        <input class="form-control bg-input passw" type="password" id="oldpwd" name="" placeholder="" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label>New Password</label>
+                                                        <input class="form-control bg-input passw" type="password" id="pwd" name="" placeholder="" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label>Confirm Password</label>
+                                                        <input class="form-control bg-input passw" type="password" id="chngpwd" name="" placeholder="" />
+
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="form-group mt-xl-3 mt-0 px-xl-4">
+                                                    <button type="button" class="btn btn-primary px-5" name="submit" onclick="UpdateUserPwd();">Change Password</button>
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> 
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+ 
+    <script>
+          function UpdateUserPwd() {
+              
+            var _oldpwd = $("#oldpwd").val(), _pwd = $("#pwd").val(), _chngpwd = $("#chngpwd").val();
+                if (_oldpwd == "") { $("#oldpwd").focus();  Notification('error', '', 'Enter old password.'); }
+                else if (_pwd == "") { $("#pwd").focus(); Notification('error', '', 'Enter new password.'); }
+                else if (_chngpwd == "") { $("#chngpwd").focus(); Notification('error', '', 'Enter confirm password.'); }
+                else if (_pwd != _chngpwd) { $("#pwd").focus(); Notification('error', '', "Password and confirm password are not same."); }
+                else if (_pwd == _oldpwd) { $("#pwd").focus(); Notification('error', '', "Your old password and new password cannot be same."); }
+                else {
+                               $.ajax({
+                                type: "POST",
+                                url:'@Url.Action("UpdateUserPwd", "Portal")',
+                                data: { oldpwd: _oldpwd, newpwd:_pwd},
+                                success: function (response) {                 
+                                    if (response.success == "success") {
+                                        Notification('success', '', response.message);
+                                    }
+                                    else
+                                        Notification('error', '', response.message);
+                           
+                                },
+                                failure: function (response) {
+                                    Notification('error', '', response.message);
+                                }
+                            });
+                          } 
+                  }
+    </script>
+ 

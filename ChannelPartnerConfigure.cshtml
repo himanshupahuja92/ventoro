@@ -1,0 +1,218 @@
+﻿@model WebApp.Models.ChannelPartnerConfigure.ChannelPartnerConfigurePageVm
+@{
+    ViewData["Title"] = "Channel Partner Configure";
+}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="py-6 position-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-12 px-0">
+                    <div class="tabSectio">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item pe-sm-3 pe-3 " role="presentation">
+                                <button class="nav-link @(ViewBag.ActiveTab == "add" ? "active" : "") p-3 px-sm-5" id="addChannelPartnerConfigure-tab" data-bs-toggle="tab" data-bs-target="#addChannelPartnerConfigure-tab-pane" type="button" role="tab" aria-controls="addChannelPartnerConfigure-tab-pane" aria-selected="@(ViewBag.ActiveTab == "add" ? "true" : "false")">
+                                    <img src="~/SiteFiles/Images/profile-icon.svg" class="img-fluid pe-sm-3" alt="">Add Channel Partner Configure
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(ViewBag.ActiveTab == "list" ? "active" : "") p-3 px-sm-5" id="channelParterConfigurelist-tab" data-bs-toggle="tab" data-bs-target="#channelParterConfigurelist-tab-pane" type="button" role="tab" aria-controls="channelParterConfigurelist-tab-pane" aria-selected="@(ViewBag.ActiveTab == "list" ? "true" : "false")">
+                                    <img src="~/SiteFiles/Images/lock-2.svg" class="img-fluid pe-sm-3"> List
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content bg-white  px-lg-5 px-4 py-6">
+                            <div class="tab-pane fade @(ViewBag.ActiveTab == "add" ? "show active" : "")" id="addChannelPartnerConfigure-tab-pane" role="tabpanel" aria-labelledby="addChannelPartnerConfigure-tab" tabindex="0">
+                                <form class="ac-form" asp-controller="Portal" asp-action="ChannelPartnerConfigure" enctype="multipart/form-data">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                    <div class="row">
+                                        <div class="col-xl-12 col-lg-8 col-md-12 ps-xl-5 px-3">
+                                            <div class="row">
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.CL_Id"></label>
+                                                        <select asp-for="@Model.ChannelPartnerConfigure.CL_Id" asp-items="ViewBag.ChannelPartnerList" class="form-control form-control-sm">
+                                                        </select>
+                                                        <span asp-validation-for="@Model.ChannelPartnerConfigure.CL_Id" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.ClientId"></label>
+                                                        <input asp-for="@Model.ChannelPartnerConfigure.ClientId" class="form-control bg-input clientId" />
+                                                        <span asp-validation-for="@Model.ChannelPartnerConfigure.ClientId" class="text-danger"></span>
+                                                        <input asp-for="ChannelPartnerConfigure.Id" type="hidden" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.ClientSecret"></label>
+                                                        <input asp-for="@Model.ChannelPartnerConfigure.ClientSecret" class="form-control bg-input clientSecret" />
+                                                        <span asp-validation-for="@Model.ChannelPartnerConfigure.ClientSecret" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.AuthUrl"></label>
+                                                        <input asp-for="@Model.ChannelPartnerConfigure.AuthUrl" class="form-control bg-input authUrl" />
+                                                        <span asp-validation-for="@Model.ChannelPartnerConfigure.AuthUrl" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.TokenUrl"></label>
+                                                        <input asp-for="@Model.ChannelPartnerConfigure.TokenUrl" class="form-control bg-input tokenUrl" />
+                                                        <span asp-validation-for="@Model.ChannelPartnerConfigure.TokenUrl" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.CallbackUrl"></label>
+                                                        <input asp-for="@Model.ChannelPartnerConfigure.CallbackUrl" class="form-control bg-input callbackUrl" />
+                                                        <span asp-validation-for="@Model.ChannelPartnerConfigure.CallbackUrl" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.Scope"></label>
+                                                        <input asp-for="@Model.ChannelPartnerConfigure.Scope" class="form-control bg-input scope" />
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="col-md-4 px-xl-4">
+                                                    <div class="form-group mb-4">
+                                                        <label asp-for="@Model.ChannelPartnerConfigure.IsActive"></label>
+                                                        <select asp-for="ChannelPartnerConfigure.IsActive" class="form-control form-control-sm">
+                                                            <option value="true">Active</option>
+                                                            <option value="false">Inactive</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group mt-xl-3 mt-0 px-xl-4">
+                                                    <button type="submit" class="btn btn-primary px-5" name="submit">Add</button>
+                                                    <a asp-action="ChannelPartnerConfigure" asp-controller="Portal" class="btn btn-outline-secondary " >Cancel</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="tab-pane fade @(ViewBag.ActiveTab == "list" ? "show active" : "")" id="channelParterConfigurelist-tab-pane" role="tabpanel" aria-labelledby="channelParterConfigurelist-tab" tabindex="0">
+                                <h4 class="fw-bold">Channel Partner Configure List</h4>
+                                <form method="get" asp-controller="Portal" asp-action="ChannelPartnerConfigure" class="row align-items-center justify-content-center">
+                                    <div class="row p-0" >
+                                        <div class="col-xl-4 col-lg-4 mb-3 mb-lg-0" >
+                                            <div class="form-group">
+                                                <select id="CL_Id" name="CL_Id" asp-items="ViewBag.ChannelPartnerList" class="form-control form-control-sm"> </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-lg-4 mb-3 mb-lg-0">
+                                            <div class="form-group">
+                                                <input class="form-control" type="text" id="ClientId" value="@ViewBag.SearchClientId" name="ClientId" value="@ViewBag.SrDocTitle" placeholder="Client Id" />
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-2 col-lg-2 mb-3 mb-lg-0">
+                                            <div class="form-group">
+                                                <button class="btn btn-primary btn-sm" name="Search" type="submit" id="Search" value="Search">Search</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="table-responsive-lg" style="overflow-y: auto;">
+                                    <table class="table mt-lg-3 mt-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Channel Partner</th> 
+                                                <th>Callback Url</th>
+                                                <th>Scope</th>
+                                                <th>Status</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @foreach (var item in Model?.ChannelPartnerList)
+                                            {
+                                                <tr>
+                                                    <td>@item.CL_Name</td>  
+                                                    <td>@item.CallbackUrl</td>
+                                                    <td>@item.Scope</td>
+                                                    
+                                                    <td> <i id="faActiveInActive" class="fa @(@item.IsActive==true?"fa-check-circle":"fa-times-circle text-red")"></i></td>
+                                                    <td>
+                                                        <a class="dropdown-item" title="Edit" href="@Url.Action("ChannelPartnerConfigure", "Portal", new { eid = @item.EncId })"><i class="fas fa-edit"></i> </a>
+
+
+                                                        <a class="dropdown-item" title="Delete" href="javascript:void(0);" data-toggle="modal" data-target="#modal-default-@item.Id"><i class="fas fa-trash"></i> </a>
+
+                                                        @using (Html.BeginForm("DeleteChannelPartnerConfigure", "Portal", new { @Id = @item.Id }))
+                                                        {
+                                                            <div class="modal fade" id="modal-default-@item.Id">
+                                                                <div class="modal-dialog">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">Delete</h4>
+                                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                            <p>Do you really want to delete this user?</p>
+                                                                        </div>
+                                                                        <div class="modal-footer justify-content-center">
+                                                                            <button type="submit" class="btn btn-sm btn-danger">Yes</button>
+                                                                            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">No</button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Pagination -->
+                                <div class="pagination-container">
+                                    @if (Model.ChannelPartnerList.Count > 0)
+                                        @Html.PagedListPager(Model.ChannelPartnerList, page => Url.Action("ChannelPartnerConfigure", new { page = page, sortby = ViewBag.SortDefaultValue }),
+                                                 new PagedListRenderOptions
+                                    {
+                                        UlElementClasses = new string[] { "pagination justify-content-lg-end justify-content-center mt-md-5 mt-3" },
+                                        LiElementClasses = new string[] { "page-item bg-transparent" },
+                                        PageClasses = new string[] { "page-link" },
+                                        MaximumPageNumbersToDisplay = 5
+                                    })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<script>
+    $(function () {
+        Notification('success', '', '@ViewBag.Msg');
+        Notification('error', '', '@ViewBag.ErrMsg');
+    });
+  @*   function Clear() {
+        $("#FirstName").val('');
+        $("#LastName").val('');
+        $("#Email").val('');
+        $("#PhoneNumber").val('');
+        $("#CompanyName").val('');
+        $("#Password").val('');
+        $("#ConfirmPassword").val('');
+        $("#Photo").val('');
+    } *@
+</script>

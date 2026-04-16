@@ -1,0 +1,114 @@
+﻿@model Application.Models.Account.LoginVM
+@{
+    Layout = "~/Views/Shared/_LayoutWL.cshtml";
+    ViewData["Title"] = "User Log In";
+}
+<section class="login-section">
+    <div class="container-sm">
+        <div class="row align-items-center justify-content-between">
+            <div class="col-lg-6 login-left text-white">
+                <div class="logo mb-6"><img src="assets/images/logo_white.svg" alt="Ventoro.ai" /></div>
+                <h1 class="text-white">Secure.<br>Intelligent.<br>Seamless.</h1>
+                <p class="lead mt-3">Log in to access your personalized dashboard and stay connected.</p>
+            </div>
+            <div class="col-lg-6 login-right">
+                <div class="form-box">
+                    <h2 class="mb-1  text-center  ms-lg-auto">Welcome back</h2>
+                    <p class="mb-3 ms-lg-auto text-center">Access your dashboard to manage your cases, applications, and updates securely.</p>
+                    <div class="login-form-wrapper ms-lg-auto">
+                        <form method="post" id="login-form" novalidate="">
+                            <div class="text-danger">
+                                <div asp-validation-summary="ModelOnly"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input asp-for="Email" class="form-control bg-input emailid" placeholder="Enter your registered email address" autofocus />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+           
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="position-relative">
+                                    <input asp-for="Password" class="form-control bg-input passw" placeholder="Password" />
+                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                    <span class="password-toggle"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group mb-3 mb-lg-5">
+                                    <label asp-for="OTP"></label>
+                                    <input asp-for="OTP" class="form-control bg-input otp" placeholder="Enter OTP" />
+                                    <span asp-validation-for="OTP" class="text-danger"></span>
+                                    <div class="text-end mt-3">
+                                        <a href="#" id="sendOtpBtn">Send OTP</a><br />
+                                        <span id="Idspn" style="color:green"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember">
+                                    <label class="form-check-label fw-light" for="remember">Remember me</label>
+                                </div>
+                                <a href="#" class="forgot-password text-decoration-underline">Forgot password?</a>
+                            </div>
+                            <button class="btn btn-primary w-100" type="submit" id="" name="">Login Now &rarr;</button>
+                     
+                            <p class="mt-6 mb-0 text-center">Don’t have an account? <a href="#" class="text-decoration-underline">Register Now</a></p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#sendOtpBtn').on('click', function (e) {
+           // e.preventDefault();
+           $('#sendOtpBtn').hide();
+            var email = $.trim($("#Email").val());
+            if (email == "") {
+                $("#Email").focus();
+
+                Notification('error', '', "Please enter your email address.");
+                return false;
+            }
+            else if (email != "" && !IsEmail(email)) {
+                $("#Email").focus();
+                Notification('error', '', 'Enter valid email-id');
+            }
+            else {
+                var $this = $(this);
+                $('#Idspn').text("");
+                $.ajax({
+                    url: '/Account/SendOTP',
+                    type: 'POST',
+                    data: { Email: email },
+                    beforeSend: function () {
+                        $this.text('Sending OTP...');
+                    },
+                    success: function (response) {                        
+                        if (response.res == "success") {
+                            $this.text('Resend OTP');
+                            $('#OTP').val(response.data.otp); // Show a success message
+                            $("#sendOtpBtn").prop("disabled", false);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $("#sendOtpBtn").prop("disabled", false);
+                        Notification('error', '', "An error occurred while sending the OTP: " + error);
+                    },
+                    complete: function () {
+                        // You can use this to perform any action when the request completes
+                         $('#sendOtpBtn').show();
+                    }
+                });
+            } 
+        });
+
+    });
+
+</script>

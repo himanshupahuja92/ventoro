@@ -1,0 +1,430 @@
+﻿@model WebApp.Models.CRMApplication.CRMApplicationVM
+
+@{
+    ViewData["Title"] = "My Case";
+    var Idval = (ViewContext.RouteData.Values["id"] != null ? ViewContext.RouteData.Values["id"].ToString() : "");
+    int SNo = 1;
+}
+<section class="case-section py-5">
+    <div class="container">
+        <h2 class="mb-0 fw-bold"> Case Management</h2>
+        <p>Manage and fetch case-relatd data from channel partners.</p>
+        <!-- search panel -->
+        <div class="search-panel bg-white p-4 rounded-4 shadow-sm mb-5">
+            <form method="get" asp-controller="MyCase" asp-action="MyCase" class="row align-items-center justify-content-center">
+                <div class="row g-3 align-items-end">
+                    <div class="col-xl-5 col-md-6">
+                        <label class="form-label fw-semibold mb-1" for="partnerSelect">Select Channel Partner</label>
+                        <div class="form-group">
+                            <select id="ddChannelPartnerId" name="ClId" asp-items="ViewBag.ChannelPartnerList" class="form-control">
+                            </select>
+                            <span class="dropdown-arrow"></span>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                        <label class="form-label fw-semibold mb-1" for="caseInput">Case / Matter Number</label>
+                        <div class="form-group position-relative">
+                            <input class="form-control" type="text" id="MyCase" name="MyCase" value="@ViewBag.SearchMyCase" placeholder="Enter Case / Matter Number" />
+                            <span class="input-icon search-icon">
+                                <img src="../images/search-icon.svg" alt="Search Icon">
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-12">
+                        <div class="form-group d-flex gap-2">
+                            <button class="btn btn-primary btn-lg px-3 py-2 flex-shrink-0" type="button" id="Search" style="white-space: nowrap;">
+                                <img src="../images/download-arrow.svg" alt="Download Arrow" class="me-2" style="height: 16px;">
+                                <span id="btnFetchText">Fetch Data</span>
+                                <span id="btnFetchSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            </button>
+                            @if (Model?.CRMApplication != null)
+                            {
+                                <button class="btn btn-primary btn-lg px-3 py-2 flex-shrink-0" type="button" id="btnSaveDetails" data-payload='@Html.Raw(Json.Serialize(Model.CRMApplication))' style="white-space: nowrap;">
+                                    <span id="btnSaveText">Save Details</span>
+                                    <span id="btnSaveSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        @if (Model.CRMApplication != null)
+        {
+            <!-- case overview -->
+            <div class="mb-5 ">
+                <h2 class="h2 mb-4">Case Overview</h2>
+                <div class="case-overview row g-4  justify-content-center">
+
+                    <!-- card examples -->
+                    @{
+
+                        var app = Model.CRMApplication;
+
+                        bool HasValue(string value) => !string.IsNullOrWhiteSpace(value);
+                        bool HasDate(DateTime? date) => date.HasValue;
+                        bool HasDecimal(decimal? value) => value.HasValue && value.Value != 0;
+                    }
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Application Code
+                                @if (!HasValue(app?.ApplicationCode))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.ApplicationCode) ? "" : "text-danger")">
+                                @(HasValue(app?.ApplicationCode) ? app.ApplicationCode : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Case Type
+                                @if (!HasValue(app?.CaseType))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.CaseType) ? "" : "text-danger")">
+                                @(HasValue(app?.CaseType) ? app.CaseType : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Incident State
+                                @if (!HasValue(app?.IncidentState))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.IncidentState) ? "" : "text-danger")">
+                                @(HasValue(app?.IncidentState) ? app.IncidentState : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Incident Date
+                                @if (!HasDate(app?.IncidentDate))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasDate(app?.IncidentDate) ? "" : "text-danger")">
+                                @(HasDate(app?.IncidentDate) ? app.IncidentDate.Value.ToString("MMM dd, yyyy") : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Incident Summary
+                                @if (!HasValue(app?.IncidentSummary))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.IncidentSummary) ? "" : "text-danger")">
+                                @(HasValue(app?.IncidentSummary) ? app.IncidentSummary : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+
+                    @{
+                        var fullName = $"{app?.FirstName} {app?.LastName}".Trim();
+                        bool hasName = !string.IsNullOrWhiteSpace(fullName);
+                    }
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Plaintiff Name
+                                @if (!hasName)
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(hasName ? "" : "text-danger")">
+                                @(hasName ? fullName : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    @{
+                        var dob = Model.CRMApplication?.DOB;
+                        bool hasDob = dob.HasValue;
+                    }
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                DOB
+                                @if (!HasDate(app?.DOB))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+
+                            <h4 class="value @(HasDate(app?.DOB) ? "" : "text-danger")">
+                                @(HasDate(app?.DOB) ? app.DOB.Value.ToString("MMM dd, yyyy") : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    @{
+                        var location = string.Join(", ",
+                    new[] { app?.Address, app?.State, app?.City, app?.ZipCode }
+                    .Where(x => HasValue(x))
+                    );
+
+                        bool hasLocation = HasValue(location);
+                    }
+
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Location
+                                @if (!hasLocation)
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+
+                            <h4 class="value @(hasLocation ? "" : "text-danger")">
+                                @(hasLocation ? location : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    @{
+                        bool hasAmount = HasDecimal(app?.RequestedAmount);
+                    }
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">Requested Amount
+                                @if (!hasAmount)
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(hasAmount ? "" : "text-danger")">
+                                @(hasAmount ? app.RequestedAmount?.ToString("C") : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Law Firm
+                                @if (!HasValue(app?.LawFirmName))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.LawFirmName) ? "" : "text-danger")">
+                                @(HasValue(app?.LawFirmName) ? app.LawFirmName : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Law Email
+                                @if (!HasValue(app?.LawFirmEmail))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.LawFirmEmail) ? "" : "text-danger")">
+                                @(HasValue(app?.LawFirmEmail) ? app.LawFirmEmail : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Law Phone
+                                @if (!HasValue(app?.LawFirmPhone))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.LawFirmPhone) ? "" : "text-danger")">
+                                @(HasValue(app?.LawFirmPhone) ? app.LawFirmPhone : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Attorney
+                                @if (!HasValue(app?.AttorneyName))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.AttorneyName) ? "" : "text-danger")">
+                                @(HasValue(app?.AttorneyName) ? app.AttorneyName : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Attorney Email
+                                @if (!HasValue(app?.AttorneyEmail))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.AttorneyEmail) ? "" : "text-danger")">
+                                @(HasValue(app?.AttorneyEmail) ? app.AttorneyEmail : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Attorney Phone
+                                @if (!HasValue(app?.AttorneyPhone))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.AttorneyPhone) ? "" : "text-danger")">
+                                @(HasValue(app?.AttorneyPhone) ? app.AttorneyPhone : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Paralegal
+                                @if (!HasValue(app?.ParalegalName))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.ParalegalName) ? "" : "text-danger")">
+                                @(HasValue(app?.ParalegalName) ? app.ParalegalName : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Paralegal Email
+                                @if (!HasValue(app?.ParalegalEmail))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.ParalegalEmail) ? "" : "text-danger")">
+                                @(HasValue(app?.ParalegalEmail) ? app.ParalegalEmail : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Paralegal Phone
+                                @if (!HasValue(app?.ParalegalPhone))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.ParalegalPhone) ? "" : "text-danger")">
+                                @(HasValue(app?.ParalegalPhone) ? app.ParalegalPhone : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xl-custom">
+                        <div class="overview-card">
+                            <div class="label">
+                                Insurance
+                                @if (!HasValue(app?.DefendantInsuranceCompanyName))
+                                {
+                                    <span class="info-icon">
+                                        <img src="~/images/alert-icon.svg" />
+                                    </span>
+                                }
+                            </div>
+                            <h4 class="value @(HasValue(app?.DefendantInsuranceCompanyName) ? "" : "text-danger")">
+                                @(HasValue(app?.DefendantInsuranceCompanyName) ? app.DefendantInsuranceCompanyName : "Not Specified")
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--document view section-->
+
+            <!-- upload section -->
+            <div class="mb-5">
+                <h2 class=" mb-0">Document List</h2>
+            @* <p class="mb-4">Provide the required documentation to complete the case profile.</p> *@
+            <div class="upload-wrapper">
+                <!-- Row Item -->
+                @if (Model.CRMApplication.FolderDocuments != null && Model.CRMApplication.FolderDocuments.Any())
+                {
+                    foreach (var folder in Model.CRMApplication.FolderDocuments)
+                    {
+                        @await Html.PartialAsync("_FolderPartial", folder)
+                    }
+                }
+                <!-- Repeat this block for Attorney / Defendant / Policy Limit -->
+            </div>
+            </div>
+        }
+        else
+        {
+            await Html.RenderPartialAsync("_NoRecordFoundPartial");
+        }
+    </div>
+</section>
+ 
+
+<script src="~/js/mycasejs/mycase.js" asp-append-version="true"></script>
